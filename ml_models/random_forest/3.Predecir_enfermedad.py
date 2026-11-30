@@ -3,6 +3,7 @@ import joblib
 import streamlit as st # pip install streamlit
 import os
 import plotly.graph_objects as go   # pip install plotly
+from pathlib import Path
 
 os.system("cls" if os.name == "nt" else "clear")
 
@@ -16,10 +17,11 @@ st.markdown("""
 .stButton>button { width:100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color:white; font-weight:bold; }
 </style>
 """, unsafe_allow_html=True)
-
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_PATH = BASE_DIR / "models" / "modelo_random_forest_ampliado.pkl"
 @st.cache_resource
 def load_model():
-    return joblib.load("ml_models/random_forest/models/modelo_random_forest_ampliado.pkl")
+    return joblib.load(MODEL_PATH)
 
 model = load_model()
 features = model.feature_names_in_  # Lista de 34 columnas
